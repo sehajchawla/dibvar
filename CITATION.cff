@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these data products, please cite the paper below and Gaia DR4."
+title: "dibvar: time variability of the 862.1 nm diffuse interstellar band in Gaia DR4 epoch spectra"
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/sehajchawla/dibvar"
+authors:
+  - family-names: Chawla
+    given-names: Sehaj
+    affiliation: Independent researcher
+keywords: [diffuse interstellar bands, interstellar medium, Gaia DR4, RVS, time variability, tiny-scale structure]
+preferred-citation:
+  type: article
+  title: "How constant are diffuse interstellar bands? A sub-percent limit on the time variability of the 862.1 nm band from Gaia DR4 epoch spectra"
+  authors:
+    - family-names: Chawla
+      given-names: Sehaj
+  year: 2026
+  notes: "Preprint v0.1"

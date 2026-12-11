@@ -1,0 +1,6 @@
+-- Parent sample (Gaia archive, async TAP; 28,001 rows on 2026-12-08). Save as data/hot_bright.csv.
+SELECT g.source_id, g.ra, g.dec, g.l, g.b, g.parallax, g.pmra, g.pmdec, g.teff, g.ebpminrp, g.ag, r.grvs_mag,
+       r.nb_transits_total, r.rv_amplitude_robust, r.rv_chisq_pvalue, r.vbroad, r.fraction_double_lined,
+       r.fraction_emission_lines, r.rv_atm_param_star_teff
+FROM gaiadr4.all_source_rvs AS r JOIN gaiadr4.gaia_source AS g ON g.source_id = r.source_id
+WHERE r.rv_atm_param_star_teff >= 10000 AND r.grvs_mag < 9.5

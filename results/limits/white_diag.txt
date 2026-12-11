@@ -1,0 +1,6 @@
+static-null band EW = 310 mÅ;  median per-epoch sigma: red 26.3, null 26.3 mÅ
+V_excess(mÅ^2) = A + B (EW/250mÅ)^2:  A = 87.3 ± 19.8,  B = -17.3 ± 13.2
+  -> B 95% UL: white fractional rms at any EW < 0.92% 
+  low EW: EW median 135 mÅ, G_RVS median 7.0, excess +89.1 mÅ^2 -> 7.0% of EW
+  mid EW: EW median 213 mÅ, G_RVS median 7.1, excess +55.6 mÅ^2 -> 3.5% of EW
+  high EW: EW median 335 mÅ, G_RVS median 7.7, excess +71.1 mÅ^2 -> 2.5% of EW

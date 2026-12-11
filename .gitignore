@@ -1,0 +1,13 @@
+data/
+*.part
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.npy
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/build.txt

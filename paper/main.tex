@@ -1,0 +1,340 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage{amsmath,graphicx}
+\title[Time variability of the 862.1\,nm DIB in Gaia DR4]{How constant are diffuse interstellar bands? A sub-percent limit on the time variability\\ of the 862.1\,nm band from Gaia DR4 epoch spectra}
+\author[S. Chawla]{Sehaj Chawla$^{1}$\\$^{1}$Independent researcher}
+\date{Preprint v0.1, 11 December 2026}\pubyear{2026}
+\begin{document}
+\label{firstpage}\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+\begin{abstract}
+Absorption lines of atoms in the diffuse interstellar medium (ISM) sometimes change over a few years, which
+shows that the gas has structure on scales of 10--100\,AU. Whether the carriers of the diffuse interstellar bands
+(DIBs) share this structure is unknown. Previous searches have covered at most a few tens of sightlines, with
+2--3 epochs each. We use the epoch spectra of the Gaia DR4 Radial Velocity Spectrometer (RVS), typically
+20--60 epochs over 5.5\,yr, to search for changes in the equivalent width (EW) of the 862.1\,nm DIB towards
+255 hot, reddened stars. A differential per-epoch fit, calibrated against matched unreddened stars carrying a
+synthetic constant DIB and against spectral-level injections, finds no variability. The rms change of the EW over
+the DR4 baseline is $<0.9\%$ (95\%) for the population, and fewer than 4\% (2\%) of sightlines change by more
+than 17\% (35\%) end to end. With the Gaia DR4 voxel DIB profiles we place the carriers along each sightline:
+the strongest $\sim$100\,pc cell holds $\sim$30\% of the EW. The DIB EW of the dominant cell therefore changes by
+$<2.5\%$ rms while the sightline sweeps a median 11\,AU across it, with no dependence on the swept scale
+(5--16\,AU). Allowing any slow time dependence, the limit is $<1.4\%$, and epoch-to-epoch interstellar changes are
+$<0.9\%$. DIB carriers do not show the tens-of-percent changes seen in some Na\,I and Ca\,II components, unless
+such structures are rare. These are the first constraints on DIB variability from Gaia epoch spectroscopy.
+\end{abstract}
+\begin{keywords}
+ISM: lines and bands -- ISM: structure -- ISM: molecules -- techniques: spectroscopic -- surveys
+\end{keywords}
+
+\section{Introduction}
+The diffuse interstellar bands are several hundred absorption features at optical and near-infrared
+wavelengths, seen towards reddened stars. Apart from the C$_{60}^+$ bands near 958 and 963\,nm
+\citep{Campbell2015}, their carriers remain unidentified \citep{Herbig1995}. Their strengths correlate with
+dust reddening and with atomic and molecular column densities. Because the carriers are thought to be large
+carbonaceous molecules, how DIB strengths vary between environments, and on which spatial scales, is one of the
+few ways to constrain them.
+
+On small scales, the cold diffuse ISM is known to be structured. Repeated observations of Na\,I, K\,I, Ca\,II and
+Ca\,I lines towards some stars show column-density changes of tens of percent or more over a few years
+\citep[e.g.][]{Welty2001,Smith2013,McEvoy2015}. The transverse motion of star, Sun and gas then implies structure on
+10--100\,AU scales. Similar structure appears in H\,I absorption against pulsars and quasars \citep{Frail1994} and
+in Na\,I towards binary stars \citep{Watson1996}. This tiny-scale atomic structure (TSAS) is hard to explain with
+pressure-confined clouds \citep{Heiles1997}, and its nature is still debated
+\citep{Crawford2003,Stanimirovic2018}. If DIB carriers live in the same gas, DIB strengths should vary too.
+Whether they do tells us where the carriers sit relative to the cold atomic gas.
+
+Searches for DIB variability have so far been sparse. Towards $\kappa$\,Vel, where atomic lines vary on
+$\sim$10\,AU scales, spectra 9\,yr apart showed no change in DIB strength \citep{Smith2013b}. \citet{Law2017} reported changes in DIB substructure towards
+three of 17 massive stars with multi-epoch TRES spectra. \citet{Smoker2023} found no variation in near-infrared
+or optical DIBs towards CRIRES and X-shooter targets observed 0.5--10\,yr apart, apart from a tentative change in
+the C$_{60}^+$ bands towards HD\,183143. \citet{Farhang2023} compared EDIBLES spectra of 64 targets with archival
+data spanning up to 22\,yr. They found DIBs to be generally stable, with evidence for profile changes in a few
+sightlines, and stressed how easily continuum placement and other systematics mimic variability. These studies
+use a few epochs per star, and their sensitivity is limited by systematics at the level of several percent of
+the EW.
+
+Gaia DR4 opens a new route. The RVS observes the region of the 862.1\,nm DIB \citep{Munari2008,Kos2014}, already
+mapped in three dimensions from stacked Gaia spectra \citep{Schultheis2023,GaiaFPR2023}. For the first time, DR4
+publishes the individual epoch RVS spectra of bright stars: typically 20--60 transits over 5.5\,yr, from one
+space-based instrument with a stable line-spread function, for thousands of hot stars. This turns DIB variability
+from a few-star experiment into a population measurement. Multi-epoch spectra have recently been used to separate stationary DIBs from
+moving stellar lines in binaries \citep{Huang2026}; such methods assume that the DIB is constant, which our
+measurement tests directly. In this paper we measure per-epoch DIB strengths for
+the most informative 255 reddened hot stars. We calibrate the measurement against matched unreddened stars, and
+use the Gaia DR4 voxel DIB profiles to turn the limits into constraints on single clouds as a function of the
+transverse scale swept.
+
+\section{Data}\label{sec:data}
+\subsection{Gaia DR4 epoch RVS spectra}
+Gaia DR4 \citep{GaiaDR4} provides the individual-transit RVS spectra of bright stars \citep{Blomme2026,Sartoretti2026}. We retrieved them through the Gaia archive
+DataLink service (retrieval type \texttt{EPOCH\_SPECTRUM\_RVS}, data model \texttt{DATAMODEL\_GAIA}). Each epoch
+spectrum covers 846--870\,nm on a 0.025\,nm grid (961 pixels) and is normalised and shifted to the barycentric
+frame. It comes with per-pixel flux uncertainties, the number of CCDs combined and deblended, and a contamination
+flag. The resolving power is $R\approx11\,500$, so the 862.1\,nm DIB (FWHM $\approx0.45$\,nm) is resolved over
+about 18 pixels. We discard epochs flagged as contaminated or combining fewer than two CCDs, and stars with fewer
+than 15 remaining epochs. Times are \texttt{obs\_time\_rv} (BJD$-2455197.5$); the epochs span
+$t=1666$--3671\,d (July 2014 to January 2020), a baseline of 5.49\,yr.
+
+\subsection{Parent sample}
+Only hot stars give a usable DIB measurement. Their spectra in this range contain few lines besides hydrogen
+Paschen and a handful of N\,I and He\,I lines, while cool stars have dense metal lines that blend with the band.
+From the DR4 RVS catalogue we selected stars with RV template temperature $\ge10\,000$\,K and $G_{\rm RVS}<9.5$:
+28\,001 stars. We removed stars with emission lines (\texttt{fraction\_emission\_lines}$>0$), double-lined
+spectra (\texttt{fraction\_double\_lined}$\ge0.05$), $v_{\rm broad}>250$\,km\,s$^{-1}$, or fewer than 30
+transits.
+
+\subsection{Information-weighted selection}
+A random pilot of 400 reddened and 400 unreddened stars showed that the information is very concentrated. The
+per-epoch DIB-window scatter follows $\log_{10}(s/{\rm m\AA})=0.485+0.136\,G_{\rm RVS}$, and
+EW$\approx144$\,m\AA\,$\times E(BP-RP)$, so a star's information on a fractional variance scales as
+$N_{\rm ep}\,{\rm EW}^4/s^4$. About 180 stars carry 80\% of the catalogue-wide information. We therefore ranked
+reddened stars ($E(BP-RP)>0.3$) by expected information and kept the top 600, plus those from the pilot. For
+each reddened star we drew a control with $E(BP-RP)<0.15$ from the same $T_{\rm eff}$ bin (edges 10, 13, 15,
+17.5, 20, 25 and 60\,kK), closest in $G_{\rm RVS}$ and $v_{\rm broad}$. This gives 935 reddened and 556
+control stars, all of which were downloaded (about 1.2\,MB per star).
+
+After quality cuts we removed reddened stars with \texttt{rv\_amplitude\_robust}$>40$\,km\,s$^{-1}$ (likely
+binaries, whose orbital motion sweeps stellar lines through the DIB window; 298 stars), stars whose spectroscopic
+$T_{\rm eff}$ turned out below 10\,kK (29), and stars without a detected band (absolute EW$\le30$\,m\AA). The
+final sample has 255 reddened stars with median $G_{\rm RVS}=7.3$, $T_{\rm eff}=20$\,kK, $E(BP-RP)=1.4$ and
+EW$(862.1)=212$\,m\AA, and a median of 38 epochs per star, against 370 controls.
+
+\section{Method}\label{sec:method}
+\subsection{Per-epoch differential DIB strength}
+For each star we build a template $T(\lambda)$ as the median of all epoch spectra. We fit the template between
+861.2 and 863.6\,nm with a cubic continuum times a Gaussian, giving the absolute EW, the band centre
+($\approx862.31$\,nm, vacuum) and width ($\sigma\approx0.19$\,nm). These absolute EWs agree with the DR4 voxel
+profiles evaluated at each star's distance (median ratio 0.88, 16--84\% range 0.61--1.25, Spearman $\rho=0.69$ for
+232 stars). If our EWs are biased low, the fractional limits below are conservative. Dividing the Gaussian out
+gives a stellar-only template $T_\star$. Each epoch spectrum $F$ is then fitted within $\pm1.2$\,nm of the band with
+\begin{equation}
+F=(c_0+c_1x)\left[T-\beta\,\frac{\partial T_\star}{\partial v}-\gamma\,\frac{\partial T}{\partial\lambda}
++\kappa\,\frac{\partial^2 T}{\partial\lambda^2}\right]\left[1-\delta\,g(\lambda)\right],
+\end{equation}
+where $x=\lambda-\mu$ and $g$ is the unit-depth band profile. The terms are a linear continuum correction; a
+stellar velocity shift $\beta$ applied to the stellar spectrum only (the band is stationary in the barycentric
+frame); a common wavelength shift $\gamma$; a change of line-spread-function width $\kappa$; and the fractional
+depth change $\delta$, giving $\Delta{\rm EW}=\delta\,{\rm EW}_{\rm Gauss}$. Errors come from the Jacobian,
+scaled by $\sqrt{\chi^2_\nu}$ when $\chi^2_\nu>1$. The same fit at four continuum-dominated control positions
+(852.2, 853.0, 856.8 and 857.6\,nm) gives a per-star error rescaling $\lambda_i$: the robust scatter of the
+normalised control series.
+
+We tested several alternatives during development: robust window scatter, absolute per-epoch fits,
+stellar-template fits without the instrumental terms, and global (all-star) nuisance coefficients. Two lessons
+shaped the final method. First, any fit in which a static band shares degrees of freedom with the stellar
+template inflates the scatter of reddened stars only, imitating variability; this motivated the static-DIB null
+below. Second, nuisance coefficients fixed globally fail in supergiants with RV jitter: the split between $\beta$
+and $\gamma$ then leaks into $\delta$ and produced a spurious $\sim$7\% ``signal'' that scaled with EW$^2$. All
+nuisance terms are therefore fitted per epoch.
+
+\subsection{Calibration: static-DIB null and injection}
+Every control star is processed three times: as observed; with a constant synthetic band (Gaussian at the
+862.1\,nm position, depth 0.065, plus a band at 864.6\,nm with 0.9 times that depth) multiplied into every
+epoch, the \emph{static-DIB null}; and with the same band whose depth changes linearly in time with a 2\% rms
+over the baseline, the \emph{injection} set. The static null shares every property of the reddened measurement
+except a real band, including the fit degeneracies a band introduces. The per-epoch uncertainties are scaled by
+$k\,\lambda_i$, where $k$ is the median normalised scatter of static-null stars in the star's $T_{\rm eff}$ bin.
+Epochs deviating by more than 5$\sigma$ from the star's median are clipped.
+
+\subsection{Slow-variability likelihood}
+For each star we fit Legendre polynomials in $x(t)=2(t-t_0)/(t_1-t_0)-1$ to $\Delta{\rm EW}/{\rm EW}$ with the
+calibrated errors, and keep the trend coefficients $\mathbf a_i$ (dropping the mean) with covariance
+$\mathbf C_i$. In the population model the true coefficients are drawn from $\mathcal N(0,G\,\mathbf I)$, so
+$\mathbf a_i\sim\mathcal N(0,\mathbf C_i+s_iG\,\mathbf I)$. The scale factor is $s_i=1$ for coherent changes of
+the whole sightline and $s_i<1$ for the per-cloud models (Sect.~\ref{sec:results}). For a linear trend, the rms
+fractional change over the baseline is $f_{\rm slow}=\sqrt{G/3}$. We maximise $\sum_i\ln L_i$ on a grid of $G$,
+allowing $G<0$ where $\mathbf C_i+s_iG$ stays positive definite, so the estimator is unbiased near zero. The
+static null gives a non-zero $\hat G$ from imperfect error calibration. Our statistic is the difference
+$\hat G_{\rm red}-\hat G_{\rm null}$, with uncertainty and 95\% upper limits from 2000 bootstrap resamplings of
+both samples. Limits are quoted as rms fractions and corrected for the pipeline loss measured by the injection
+set (a 2\% trend is recovered as 1.80\%; factor 1.11).
+
+\subsection{Transverse scales and carrier distances}
+The DR4 table \texttt{interstellar\_medium\_params} \citep{Creevey2026} gives the integrated EW(862.1) at a series of distances
+(0.1\,kpc steps nearby, wider beyond) per HEALPix level-6 pixel, from stacked spectra. For each star we take the
+voxels of its pixel with \texttt{flags8621}$\le3$ out to its distance, and enforce a non-decreasing profile with
+weighted isotonic regression. The increments give the fraction $w_k$ of the EW contributed by each cell. We
+record the EW-weighted median carrier distance $D_{50}$, the strongest-cell fraction $f_{\rm dom}=\max_k w_k$,
+and $H=\sum_k w_k^2$. The gas is assumed to follow a flat rotation curve (236\,km\,s$^{-1}$, $R_0=8.2$\,kpc,
+solar motion from \citealt{Schoenrich2010}). The transverse distance swept across a screen at $D_{50}$ over the
+baseline is $L=|D_{50}(\boldsymbol\mu_\star-\boldsymbol\mu_{\rm gas})|\,\Delta t$, where the stellar and gas
+proper motions are evaluated at the screen.
+
+\section{Results}\label{sec:results}
+Across 255 hot ($T_{\rm eff}\ge10$\,kK) reddened sightlines, the null-subtracted variance of a linear trend in
+EW(862.1) is $f^2_{\rm slow}=(1.7\pm2.9)\times10^{-5}$ (0.6$\sigma$), giving $f_{\rm slow}<0.83\%$ (95\%).
+Spectral-level injection of a 2\% trend is recovered as 1.80\%; correcting for this, $f_{\rm slow}<0.92\%$.
+The limit does not change if the first 2--4 months of the mission are excluded (0.85\%, 0.98\%).
+
+\begin{figure*}\centering\includegraphics[width=0.85\textwidth]{figures/fig1_epochs.pdf}
+\caption{All DR4 epoch RVS spectra of the highest-S/N sightline in the sample (barycentric frame).
+The 862.1\,nm DIB is stationary while stellar-line residuals (lower panel) reflect line-profile and RV variation.}\end{figure*}
+\begin{figure*}\centering\includegraphics[width=0.85\textwidth]{figures/fig2_timeseries.pdf}
+\caption{Per-epoch $\Delta$EW/EW for the four most informative sightlines, and the inverse-variance-weighted
+mean in 120-d bins for all reddened stars and for the static-DIB null.}\end{figure*}
+\begin{figure*}\centering\includegraphics[width=0.85\textwidth]{figures/fig3_null_injection.pdf}
+\caption{Left: linear-trend coefficients over their errors for reddened stars, the static-DIB null, and the null
+with a 2\% rms trend injected into the spectra. Right: population likelihood for $f^2_{\rm slow}$.}\end{figure*}
+
+\subsection{Robustness}\label{sec:robust}
+Table~\ref{tab:robust} lists the limit under changes to the sample, the null and the estimator. Four points
+matter most.
+(i) \emph{Supergiants.} The reddened stars are more luminous than the controls; the luminous half alone gives
+$0.72\%$, and a null reweighted to the reddened distribution in $T_{\rm eff}$, $G_{\rm RVS}$ and absolute
+magnitude gives $0.97\%$.
+(ii) \emph{Stellar leakage.} Per-epoch $\Delta$EW correlates with the fitted stellar shift $\beta$ in reddened
+stars (median $r=0.20$) but not in the null ($-0.04$). This is stellar line-profile variability leaking into the
+band window. Regressing $\Delta$EW on the per-epoch $\beta,\gamma,\kappa$ for each star removes it and tightens the
+limit to $0.55\%$, while an injected 2\% trend is still recovered (1.78\%).
+(iii) \emph{Binaries.} The 129 high-RV-amplitude reddened stars excluded from the main sample give an independent
+limit of $1.6\%$ against a null with the same cut; all 384 reddened stars together give $0.62\%$ (decorrelated).
+(iv) \emph{Shape.} Limits on the variance of 365-d bin means, which allow any slow time dependence, are $1.4\%$
+($1.3\%$ for decorrelated 180-d bins).
+Injections of 1, 2 and 5\% rms are recovered as 0.86, 1.80 and 4.61\%, so the recovery factor is close to constant.
+A step change at mid-baseline, as expected for a cloud edge crossing the sightline, of 2 and 5\% rms is
+recovered as 1.61 and 4.18\% by the linear model. That is close to the projection of a step onto a linear trend
+(0.87) times the pipeline loss, so the limit on step-like changes is $\approx1.0\%$.
+The bootstrap limit agrees with a profile-likelihood limit in which the null offset is a free parameter
+($0.88\%$). We keep the pre-specified estimator as the headline; the decorrelated estimator gives a consistent and
+tighter $0.61\%$ (injection-corrected).
+
+\paragraph*{Epoch-to-epoch scatter.} The per-epoch scatter of the reddened stars exceeds that of the null by
+$\sim$9\,m\AA\ in quadrature (3$\sigma$; 2$\sigma$ after decorrelation). To decide whether this excess is
+interstellar, we fit the per-epoch excess variance as $A+B\,({\rm EW}/250\,{\rm m\AA})^2$. Interstellar
+fractional variability scales with EW$^2$, while stellar or calibration noise does not. We find
+$A=87\pm20$\,m\AA$^2$ and $B=-17\pm13$\,m\AA$^2$; the excess is the same in EW terciles (89, 56 and
+71\,m\AA$^2$ at 135, 213 and 335\,m\AA). It is therefore not interstellar, and $B$ limits epoch-to-epoch
+interstellar variability to $<0.9\%$ rms.
+
+\begin{table}\centering\caption{Robustness of the linear-trend limit (95\%, before injection correction).}\label{tab:robust}
+\begin{tabular}{lrr}\hline
+Test & $N_{\rm red}$ & $f_{\rm slow}$\\\hline
+Baseline & 255 & $<0.83\%$\\
+Outlier clip $8\sigma$ / none & 255 & $<0.88\%$ / $0.89\%$\\
+$T_{\rm eff}>15$\,kK & 204 & $<0.81\%$\\
+Luminous half ($M_{G_{\rm RVS}}<-6.6$) & 126 & $<0.72\%$\\
+Less luminous half & 123 & $<1.40\%$\\
+$v_{\rm broad}<58$ / $\ge58$\,km\,s$^{-1}$ & 127/127 & $<0.92\%$ / $0.96\%$\\
+Null reweighted to reddened & 255 & $<0.97\%$\\
+Null with binary cut & 255 & $<0.79\%$\\
+Drop 10 most informative & 245 & $<0.97\%$\\
+First 2 months removed & 255 & $<0.81\%$\\
+Decorrelated ($\beta,\gamma,\kappa$) & 255 & $<0.55\%$\\
+Binary sample, decorrelated & 129 & $<1.61\%$\\
+All reddened, decorrelated & 384 & $<0.62\%$\\
+Any shape, 365-d bins & 255 & $<1.41\%$\\
+Profile likelihood & 255 & $<0.88\%$\\\hline
+\end{tabular}\end{table}
+
+\subsection{Individual sightlines and the incidence of variability}
+No individual sightline shows a significant trend. Normalising each star's linear-trend coefficient by its
+calibrated error, 4 (1) of 255 reddened stars exceed $|z|=2.5$ (3), against 6 (2) of 370 static-null stars; none
+exceeds $|z|=3.5$. To compare with the atomic-line surveys, which report the fraction of sightlines that changed,
+we fit a mixture model: a fraction $p$ of sightlines have an rms change $f_v$ over the baseline, and the rest are
+constant. For a linear trend the end-to-end change is $\sqrt{12}\,f_v$. At 95\% confidence, fewer than 4.2\%,
+1.8\% and 1.1\% of sightlines vary with $f_v\ge5$, 10 and 20\% (end-to-end $\ge17$, 35 and 69\%). For the
+dominant cell alone ($s_i=f^2_{\rm dom}$) the limits are $p<21\%$, 6.4\% and 2.8\% for the same $f_v$
+(Table~\ref{tab:inc}). The same fit to the static null returns $\hat p=0$.
+\begin{table*}\centering\caption{95\% upper limits on the fraction of sightlines with rms change $\ge f_v$.}\label{tab:inc}
+\begin{tabular}{lcccccc}\hline
+$f_v$ (rms) & 2\% & 3\% & 5\% & 10\% & 20\% & 50\%\\
+end-to-end & 7\% & 10\% & 17\% & 35\% & 69\% & 173\%\\\hline
+whole sightline & 0.25 & 0.11 & 0.042 & 0.018 & 0.011 & 0.007\\
+dominant cell & -- & 0.59 & 0.21 & 0.064 & 0.028 & 0.014\\\hline\end{tabular}\end{table*}
+
+\subsection{Per-cloud limits and transverse scale}
+The Gaia DR4 voxel-stacked DIB profiles (\texttt{interstellar\_medium\_params}) give the integrated EW(862.1)
+as a function of distance along each HEALPix-6 sightline. A monotone fit gives the carrier-distance distribution:
+the EW-weighted median carrier distance is $0.48\,d_\star$ (median), and the strongest 0.1--0.5\,kpc cell holds
+$f_{\rm dom}\approx0.31$ of the EW (Fig.~\ref{fig:cd}). Modelling the variance as coming from the dominant cell
+alone ($s_i=f^2_{{\rm dom},i}$) gives a per-cloud limit $<2.5\%$; letting all cells vary independently
+($s_i=\sum_k w_k^2$) gives $<1.9\%$. The transverse sweep of each sightline over the 5.5-yr baseline, relative to a
+co-rotating screen at that distance, is 4.6--18.1\,AU (10--90\%). Per-cloud limits do not depend on the sweep
+(3.4, 2.6 and 3.5\% at 5.9, 10.9 and 16.0\,AU; Fig.~\ref{fig:au}). Using only voxels with \texttt{flags8621}$\le1$ gives $2.2\%$ and $1.7\%$ for the two models. For a structure function
+$\propto L^{2\alpha}$ normalised at 10\,AU, the limit at 10\,AU is 2.1\% for $\alpha=5/6$.
+\begin{figure*}\centering\includegraphics[width=0.85\textwidth]{figures/fig4_carrier_distance.pdf}
+\caption{Left: DR4 voxel profile of integrated EW(862.1) with distance for one sightline, with its monotone fit.
+Middle: median carrier distance as a fraction of stellar distance. Right: EW fraction in the strongest cell.}
+\label{fig:cd}\end{figure*}
+\begin{figure}\centering\includegraphics[width=\columnwidth]{figures/fig5_limits_vs_au.pdf}
+\caption{95\% upper limits (injection-corrected) on the rms change of the 862.1\,nm DIB over the DR4 baseline,
+in terciles of transverse sweep, for the whole sightline and for a single dominant cloud.}\label{fig:au}\end{figure}
+
+\section{Discussion}
+\subsection{What is constrained}
+The measurement constrains slow changes, smooth over months to years, in the total EW of the 862.1\,nm band. Three
+forms of the limit address different questions. (i) The population rms, $<0.9\%$, is the tightest number, but it
+averages over sightlines and clouds. (ii) The incidence limits (Table~\ref{tab:inc}) are model-light and are the
+right comparison with surveys that count variable sightlines. (iii) The per-cloud limits fold in the dilution by
+the other clouds on each sightline, using the DR4 voxel profiles. A voxel cell is 0.1--0.5\,kpc deep and usually holds more than one cloud, so the per-cloud limits
+apply to the EW summed over the dominant cell. If a single cloud holding a fraction $q$ of that cell were the only
+thing varying, its own limit would be looser by $1/q$. The cell-level limits therefore constrain coherent changes
+of the DIB-bearing gas within a cell, not arbitrarily small clouds. Higher-resolution 3D maps would tighten this.
+
+\subsection{Comparison with previous DIB searches}
+Earlier searches used 2--3 epochs of high-resolution spectra and found DIBs to be stable within systematics of
+several percent, with a handful of tentative profile changes \citep{Law2017,Smoker2023,Farhang2023}. Our result
+has lower spectral resolution ($R\approx11\,500$), so it cannot test the substructure changes of \citet{Law2017}.
+But it reaches sub-percent sensitivity on the EW, uses 20--60 epochs per star, and covers about four times more
+sightlines than the largest previous sample. Crucially, it calibrates the false-positive rate empirically with
+control stars that carry an injected, constant DIB processed through the same pipeline. This control was
+essential: without it, the fit degeneracy between a static DIB and the stellar spectrum creates an apparent
+excess variance (Sect.~\ref{sec:method}). Variability claims based on window scatter alone should be read with this in
+mind.
+
+\subsection{Comparison with tiny-scale atomic structure}
+Variable Na\,I, Ca\,II and Ca\,I components are found towards a minority of early-type stars:
+\citet{McEvoy2015} identified possible variations in 5 of 83 UVES sightlines over $\sim$6\,yr, with column-density
+changes from 7\% to a factor of 3.6 in individual velocity components. Our incidence limits for changes of tens of
+percent in the whole DIB EW ($p<2\%$ for $\ge35\%$ end to end) are tighter than that atomic-line incidence. But
+the comparison is not like for like. Atomic-line changes are measured per velocity component, while our EW sums
+all clouds; a change in one component is diluted by the others. The per-cloud form addresses this: we can exclude
+that the EW of the dominant DIB-bearing cell on more than 6\% of sightlines changes by $\ge35\%$, and on more than 3\% by
+$\ge69\%$. Variable atomic components are often weak, so if DIB carriers trace their gas they need not affect the
+dominant cell. We conclude that DIB carriers do not commonly show tens-of-percent changes on 5--16\,AU scales.
+Our data cannot exclude that they share TSAS with incidence and amplitude like the variable Na\,I components, if
+that TSAS sits in minor velocity components.
+
+\subsection{Physical expectations}
+Smooth turbulent structure predicts much smaller changes. For a Kolmogorov density spectrum, column-density
+fluctuations below a cloud's depth $\Delta$ scale as $\delta N/N\approx\epsilon\,(L/\Delta)^{5/6}$. With
+$\epsilon\sim0.3$ and $\Delta\sim1$\,pc this gives $\delta N/N\sim10^{-4}$ at $L=10$\,AU, two orders of magnitude
+below our limit; our structure-function fit ($\alpha=5/6$) gives $<2.1\%$ at 10\,AU. So a smooth turbulent cascade
+in the DIB-bearing gas is not tested, but discrete AU-scale overdensities in which DIB carriers make up a large
+share of the column are constrained. If the carriers are formed or destroyed by the local radiation field, as
+their correlation with the UV field suggests, they are expected to follow the warmer, more diffuse gas, not the
+dense cold filaments thought to host TSAS. That expectation is consistent with our limits, but they do not
+demand it.
+
+\subsection{Systematics and limitations}
+The information is dominated by bright supergiants, whose line-profile variability is the main systematic. It
+shows up as a correlation of $\Delta$EW with the stellar shift term and as an EW-independent excess in the
+epoch-to-epoch scatter (Sect.~\ref{sec:robust}). Fitting per-epoch nuisance terms, decorrelating against them,
+and the luminous-star and reweighted-null tests show that it does not drive the slow-variability limit. Epochs in the first $\sim$2 months of the mission
+show a common offset in both reddened and control stars; excluding them changes the limit by $<0.1\%$. The
+864.8\,nm DIB, which would give an independent measurement, fails our calibration tests, probably because its
+broad window contains stellar structure, and is excluded. Screen velocities assume Galactic rotation; peculiar
+cloud velocities of $\sim$10\,km\,s$^{-1}$ change individual sweeps by tens of percent but not the conclusions,
+since the limits do not depend on sweep.
+
+\subsection{Prospects}
+Gaia DR5 will roughly double the baseline (to $\sim$10.5\,yr) and the swept scales, with about twice as many
+epochs. The method here is applicable without change. Ground-based multi-object surveys (WEAVE, 4MOST) will give
+high-resolution multi-epoch spectra that can test single components. A targeted high-resolution follow-up of the
+sightlines with the largest DR4 trends would test whether the substructure changes reported for a few stars
+are common.
+
+\section*{Data availability}
+The Gaia DR4 data used here are public in the Gaia archive (\url{https://gea.esac.esa.int/archive/}). The analysis
+code, the per-star differential EW time series and trend coefficients, the carrier-distance estimates and the
+limits reported here are available at \url{https://github.com/sehajchawla/dibvar} (archived on Zenodo).
+
+\section*{Acknowledgements}
+This work uses data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and
+Analysis Consortium (DPAC). Funding for DPAC has been provided by national institutions, in particular those
+participating in the Gaia Multilateral Agreement.
+
+\bibliographystyle{mnras}
+\bibliography{refs}
+\label{lastpage}
+\end{document}
