@@ -65,7 +65,7 @@ nul_ids = df[df.grp == 'control_staticDIB'].source_id
 for grp, ids, col, lab, off in [('reddened', red.source_id, BLUE, 'reddened (all)', -8), ('control_staticDIB', nul_ids, ORANGE, 'static-DIB null', 8)]:
     c, m, e = popmean(grp, ids)
     ax[4].errorbar(c + T0 - 2400000.5 + off, 100 * m, 100 * e, fmt='o', ms=3.5, color=col, elinewidth=0.8, label=lab)
-ax[4].axhline(0, color=INK2, lw=0.6); ax[4].set_ylabel('weighted mean [%]'); ax[4].set_xlabel('MJD')
+ax[4].axhline(0, color=INK2, lw=0.6); ax[4].set_ylabel('weighted mean [%]'); ax[4].set_xlabel('BJD − 2400000.5  [d]')
 ax[4].legend(loc='lower right', ncol=2)
 save(fig, 'fig2_timeseries')
 
