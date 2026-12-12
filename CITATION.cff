@@ -8,7 +8,7 @@ doi: 10.5281/zenodo.25110671
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25110671
-    description: Zenodo archive of the v0.1.0 release
+    description: Zenodo concept DOI (all versions; resolves to the latest release)
 repository-code: "https://github.com/sehajchawla/dibvar"
 authors:
   - family-names: Chawla
