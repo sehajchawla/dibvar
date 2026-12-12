@@ -1,5 +1,7 @@
 # dibvar: time variability of the 862.1 nm diffuse interstellar band in Gaia DR4 epoch spectra
 
+[![DOI](https://zenodo.org/badge/github/1493130731.svg)](https://doi.org/10.5281/zenodo.25110671)
+
 Code, data products and paper for:
 
 > **S. Chawla (2026), *How constant are diffuse interstellar bands? A sub-percent limit on the time variability of
@@ -67,7 +69,24 @@ Bootstrap limits use fixed seeds; reruns reproduce the quoted numbers to within 
   diagnostic).
 
 ## Citing
-Please cite the paper (see `CITATION.cff`; an archived DOI will be added on release) and Gaia DR4.
+Please cite the archived release and Gaia DR4:
+
+> Chawla, S. (2026). *dibvar: time variability of the 862.1 nm diffuse interstellar band in Gaia DR4 epoch spectra*
+> (v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25110671
+
+BibTeX:
+```bibtex
+@software{chawla_dibvar_2026,
+  author    = {Chawla, Sehaj},
+  title     = {dibvar: time variability of the 862.1 nm diffuse interstellar band in Gaia DR4 epoch spectra},
+  year      = {2026},
+  version   = {v0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25110671},
+  url       = {https://doi.org/10.5281/zenodo.25110671}
+}
+```
+GitHub's "Cite this repository" button gives the same reference from `CITATION.cff`.
 
 ## Licences
 Code: MIT (`LICENSE`). Data products in `results/` are derived from Gaia DR4 data (© ESA/Gaia/DPAC, CC BY-SA 3.0 IGO)
