@@ -1,0 +1,13 @@
+{
+  "title": "dibvar: time variability of the 862.1 nm diffuse interstellar band in Gaia DR4 epoch spectra",
+  "upload_type": "software",
+  "description": "Code, data products and preprint for: How constant are diffuse interstellar bands? A sub-percent limit on the time variability of the 862.1 nm band from Gaia DR4 epoch spectra. Per-epoch 862.1 nm DIB strengths towards 255 hot reddened stars from Gaia DR4 epoch RVS spectra, calibrated against matched unreddened stars with a synthetic constant DIB and spectral-level injections; carrier distances from the Gaia DR4 voxel DIB profiles; all limits quoted in the paper.",
+  "creators": [
+    {"name": "Chawla, Sehaj", "affiliation": "Independent researcher", "orcid": "0009-0009-6806-8566"}
+  ],
+  "license": "MIT",
+  "keywords": ["diffuse interstellar bands", "interstellar medium", "Gaia DR4", "RVS", "time variability", "tiny-scale structure"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/sehajchawla/dibvar", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}

@@ -4,7 +4,7 @@
 
 Code, data products and paper for:
 
-> **S. Chawla (2026), *How constant are diffuse interstellar bands? A sub-percent limit on the time variability of
+> **S. Chawla ([ORCID 0009-0009-6806-8566](https://orcid.org/0009-0009-6806-8566)) (2026), *How constant are diffuse interstellar bands? A sub-percent limit on the time variability of
 > the 862.1 nm band from Gaia DR4 epoch spectra*.** Preprint v0.2.1 ([`paper/main.pdf`](paper/main.pdf)); see [Changes](#changes) below.
 
 Using the individual-transit Radial Velocity Spectrometer (RVS) spectra published in Gaia DR4, we measure the
@@ -73,7 +73,8 @@ Bootstrap limits use fixed seeds; reruns reproduce the quoted numbers to within 
   diagnostic).
 
 ## Changes
-**v0.2.1 (12 Dec 2026, unreleased).** Added the citation to Seabroke et al. 2026 (DR4 RVS deblending).
+**v0.2.1 (12 Dec 2026, unreleased).** Added the citation to Seabroke et al. 2026 (DR4 RVS deblending) and the
+author ORCID (paper, `CITATION.cff`).
 
 **v0.2.0 (12 Dec 2026).** Internal referee round; the headline limit is unchanged (< 0.92%).
 - Corrected the sample-flow description: 1046 stars were downloaded, not 1491. Added a sample-flow table and

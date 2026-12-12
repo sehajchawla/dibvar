@@ -14,6 +14,7 @@ authors:
   - family-names: Chawla
     given-names: Sehaj
     affiliation: Independent researcher
+    orcid: "https://orcid.org/0009-0009-6806-8566"
 keywords: [diffuse interstellar bands, interstellar medium, Gaia DR4, RVS, time variability, tiny-scale structure]
 preferred-citation:
   type: article
@@ -21,7 +22,8 @@ preferred-citation:
   authors:
     - family-names: Chawla
       given-names: Sehaj
+      orcid: "https://orcid.org/0009-0009-6806-8566"
   year: 2026
-  notes: "Preprint v0.2"
+  notes: "Preprint v0.2.1"
   doi: 10.5281/zenodo.25110671
   url: "https://doi.org/10.5281/zenodo.25110671"
