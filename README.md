@@ -74,7 +74,8 @@ Bootstrap limits use fixed seeds; reruns reproduce the quoted numbers to within 
 
 ## Changes
 **v0.2.1 (12 Dec 2026, unreleased).** Added the citation to Seabroke et al. 2026 (DR4 RVS deblending) and the
-author ORCID (paper, `CITATION.cff`).
+author ORCID (paper, `CITATION.cff`). Added an AI-use statement to the Acknowledgements; the
+paper is formatted for submission to MNRAS.
 
 **v0.2.0 (12 Dec 2026).** Internal referee round; the headline limit is unchanged (< 0.92%).
 - Corrected the sample-flow description: 1046 stars were downloaded, not 1491. Added a sample-flow table and
