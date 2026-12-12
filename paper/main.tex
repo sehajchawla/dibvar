@@ -2,7 +2,7 @@
 \usepackage{amsmath,graphicx}
 \title[Time variability of the 862.1\,nm DIB in Gaia DR4]{How constant are diffuse interstellar bands? A sub-percent limit on the time variability\\ of the 862.1\,nm band from Gaia DR4 epoch spectra}
 \author[S. Chawla]{Sehaj Chawla$^{1}$\\$^{1}$Independent researcher}
-\date{Preprint v0.2, 12 December 2026}\pubyear{2026}
+\date{Preprint v0.2.1, 12 December 2026}\pubyear{2026}
 \begin{document}
 \label{firstpage}\pagerange{\pageref{firstpage}--\pageref{lastpage}}
 \maketitle
@@ -70,7 +70,8 @@ transverse scale swept.
 Gaia DR4 \citep{GaiaDR4} provides the individual-transit RVS spectra of bright stars \citep{Blomme2026,Sartoretti2026}. We retrieved them through the Gaia archive
 DataLink service (retrieval type \texttt{EPOCH\_SPECTRUM\_RVS}, data model \texttt{DATAMODEL\_GAIA}). Each epoch
 spectrum covers 846--870\,nm on a 0.025\,nm grid (961 pixels) and is normalised and shifted to the barycentric
-frame. It comes with per-pixel flux uncertainties, the number of CCDs combined and deblended, and a contamination
+frame. It comes with per-pixel flux uncertainties, the number of CCDs combined and deblended (overlapping spectra of neighbouring sources are deblended
+by the pipeline; \citealt{Seabroke2026}), and a contamination
 flag. The resolving power is $R\approx11\,500$, so the 862.1\,nm DIB (FWHM $\approx0.45$\,nm) is resolved over
 about 18 pixels. We discard epochs flagged as contaminated or combining fewer than two CCDs, and stars with fewer
 than 15 remaining epochs. Epochs come in visits: the two fields of view are 106\,min apart, and the scanning law
