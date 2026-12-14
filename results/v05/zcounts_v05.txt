@@ -1,0 +1,2 @@
+reddened (final): N=249 |z|>2.5: 2 (exp 3.1)  |z|>3: 1 (exp 0.7)  |z|>3.5: 0  max 3.24
+static null 310 mA: N=370 |z|>2.5: 6 (exp 4.6)  |z|>3: 2 (exp 1.0)  |z|>3.5: 0  max 3.19

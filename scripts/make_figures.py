@@ -18,6 +18,10 @@ def save(fig, name):
     fig.savefig(OUT + name + '.pdf'); fig.savefig(OUT + name + '.png'); plt.close(fig); print('wrote', name)
 
 df, S = load(pre)
+# Final sample: drop the six reddened stars with anomalous EWs (headline_v05.py, Appendix A)
+PS = pd.read_csv('results/per_star_v05.csv'); EXCL = set(PS.source_id[PS.excluded_anomalous_EW])
+FINAL = set(PS.source_id[~PS.excluded_anomalous_EW])
+df = df[~((df.grp == 'reddened') & df.source_id.isin(EXCL))]
 red = df[(df.grp == 'reddened') & (df.EW0_mA > 30) & (df.EW2_mA > 30)].copy()
 red['snr_dib'] = [r.EW0_mA / np.median(S[(r.source_id, 'reddened')]['A']['e']) for r in red.itertuples()]
 red = red.sort_values('snr_dib', ascending=False)
@@ -87,7 +91,7 @@ ax[1].set_ylim(-6, 0.5); ax[1].set_xlim(-0.5, 7); ax[1].set_xlabel(r'$f_{\rm slo
 save(fig, 'fig3_null_injection')
 
 # ---------------- Fig 4: carrier distances from DR4 voxel profiles
-cd = pd.read_csv(pre + '_clouddist.csv'); v = pd.read_csv('data/ism_voxels.csv')
+cd = pd.read_csv(pre + '_clouddist.csv'); cd = cd[cd.source_id.isin(FINAL)]; v = pd.read_csv('data/ism_voxels.csv')
 fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.7), gridspec_kw=dict(wspace=0.35))
 cand = cd[cd.ok & (cd.n_vox >= 12) & (cd.x50.between(0.4, 0.6))].merge(red[['source_id', 'snr_dib']], on='source_id')
 ex = cand.sort_values('snr_dib', ascending=False).iloc[0]
@@ -111,20 +115,4 @@ ax[1].set_xlabel('D50 / d_star'); ax[1].set_ylabel('sightlines')
 ax[2].hist(cd.f_dom.dropna(), np.linspace(0, 1, 21), color=BLUE, edgecolor='white', lw=1)
 ax[2].set_xlabel('EW fraction in strongest cell'); ax[2].set_ylabel('sightlines')
 save(fig, 'fig4_carrier_distance')
-
-# ---------------- Fig 5: limits vs transverse scale
-L = pd.read_csv(pre + '_cloud_limits.csv'); inp = pd.read_csv(pre + '_cloud_inputs.csv')
-q = inp.sweep_AU.quantile([0, 1 / 3, 2 / 3, 1]).values
-fig, ax = plt.subplots(figsize=(5.6, 3.4))
-for kind, col, lab, mk in [('total EW', BLUE, 'whole sightline', 'o'), ('single cloud', ORANGE, 'dominant 0.1–0.5 kpc cell', 's')]:
-    rows = [L[L.label == f'{kind}, {t} L'].iloc[0] for t in ['low', 'mid', 'high']]
-    xs = [np.median(inp.sweep_AU[(inp.sweep_AU >= q[i]) & (inp.sweep_AU <= q[i + 1])]) for i in range(3)]
-    ys = [r.ul_corr for r in rows]
-    xerr = [[xs[i] - max(q[i], 0.5) for i in range(3)], [q[i + 1] - xs[i] for i in range(3)]]
-    ax.errorbar(xs, ys, xerr=xerr, yerr=[[0.25 * y for y in ys], [0] * 3], uplims=True, fmt=mk, ms=6, color=col, elinewidth=0.8, label=lab)
-    allv = L[L.label == ('total EW' if kind == 'total EW' else 'single cloud (f_dom)')].ul_corr.iloc[0]
-    ax.axhline(allv, color=col, lw=0.8, ls='--'); ax.text(52, allv * 1.04, f'all: < {allv:.2f}%', color=INK2, fontsize=8, ha='right', va='bottom')
-ax.set_xscale('log'); ax.set_xlim(0.5, 60); ax.set_ylim(0, 4.2)
-ax.set_xlabel('transverse sweep over the DR4 baseline [AU]'); ax.set_ylabel('95% upper limit on rms change [%]')
-ax.legend(loc='upper left')
-save(fig, 'fig5_limits_vs_au')
+# (Fig. 5 of v0.2, limits versus swept scale, was dropped in v0.4; Fig. 6 is scripts/fig_incidence.py.)

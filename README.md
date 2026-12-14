@@ -4,22 +4,22 @@
 
 Code, data products and paper for:
 
-> **S. Chawla ([ORCID 0009-0009-6806-8566](https://orcid.org/0009-0009-6806-8566)) (2026), *How constant are diffuse interstellar bands? A sub-percent limit on the time variability of
-> the 862.1 nm band from Gaia DR4 epoch spectra*.** Preprint v0.2.1 ([`paper/main.pdf`](paper/main.pdf)); see [Changes](#changes) below.
+> **S. Chawla ([ORCID 0009-0009-6806-8566](https://orcid.org/0009-0009-6806-8566)) (2026), *How constant are diffuse interstellar bands? Limits on the time variability of
+> the 862.1 nm band from Gaia DR4 epoch spectra*.** Preprint v0.5 ([`paper/main.pdf`](paper/main.pdf)); see [Changes](#changes) below.
 
 Using the individual-transit Radial Velocity Spectrometer (RVS) spectra published in Gaia DR4, we measure the
-per-epoch strength of the 862.1 nm diffuse interstellar band (DIB) towards 255 hot, reddened stars over 5.5 years.
+per-epoch strength of the 862.1 nm diffuse interstellar band (DIB) towards 249 hot, reddened stars over 5.5 years.
 The measurement is calibrated against matched unreddened stars that carry a synthetic constant DIB, and against
-spectral-level injections.
+trends injected into the reddened stars' own bands.
 
-| Result (95% upper limits) | Value |
+| Result (95% upper limits, v0.5) | Value |
 |---|---|
-| rms change of EW over the DR4 baseline (linear trend, injection-corrected) | **< 0.92%** |
-| any slow time dependence (365-d bins, injection-corrected) | < 1.5% |
-| epoch-to-epoch (interstellar part) | < 1.6% |
-| fraction of sightlines changing by ≥ 17% / ≥ 35% end to end | < 4.2% / < 1.8% |
-| EW of the dominant 0.1–0.5 kpc DIB-bearing cell (Gaia DR4 voxel profiles) | < 2.5% (< 3.3% if carriers are smoothly spread) |
-| dependence on transverse sweep (5.9 / 10.9 / 16.0 AU terciles) | none detected |
+| rms linear change of the EW over the DR4 baseline, no bias subtracted (adopted) | **< 1.3%** (1.25%) |
+| the same, with the measurement bias of a constant band subtracted | < 0.6–0.9% |
+| raw maximum-likelihood estimate (matches the bias of a constant band) | 0.95% (2.3σ) |
+| fraction of sightlines changing by > 35% / > 50% end to end | < 2.1% / < 1.7% |
+| EW of the dominant distance cell (Gaia DR4 DIB maps), rms | < 3.6% (< 4.8% worst case) |
+| typical transverse sweep over the baseline | ≈ 11 au (4.5–18 au) |
 
 ## Contents
 ```
@@ -55,11 +55,37 @@ export PYTHONPATH=src
    (calibration of the statistic on null-vs-null splits), `scripts/fdom_bias.py`, `scripts/white_diag.py`,
    `scripts/injection_scan.py`
    (extra injections: `EXTRA_INJ=0.01,0.05` / `EXTRA_STEP=0.02,0.05` `ONLY_CONTROLS=1` with `run_gonogo.py`)
-8. Figures and PDF: `python scripts/make_figures.py data/work/run` and `bash paper/build.sh`
+8. Figures and PDF: `python scripts/make_figures.py data/work/run`, `python scripts/fig_incidence.py` and
+   `bash paper/build.sh`
+
+### v0.5 analysis (the numbers in the current paper)
+The scripts below take the run prefix as their argument. Several of them derive the names of auxiliary runs
+from the string `lk3`, so name the run of step 3 `data/work/lk3`. Run them from the repository root.
+1. Injections on the raw spectra (real-band trends in each reddened star; static nulls at 100–450 mÅ):
+   `python scripts/injection_v04.py data/work/lk3 data/raw`, then `python scripts/analyse_v04.py data/work/lk3`
+   (→ `results/v05/injection_v04_*.csv`).
+2. Map-quality variant: link `lk3_stars.csv`, `lk3_series.npy`, `lk3_sweep.csv` and `lk3_sweep_dr4.csv` to the
+   same names with prefix `lk3f1`, then `python scripts/cloud_distance.py data/work/lk3f1 1`.
+3. Sweep at the dominant cell: `python scripts/make_dom_run.py data/work/lk3`, then
+   `python scripts/au_sweep.py data/work/lk3dom 0.5 data/work/lk3dom_clouddist.csv`.
+4. Main limits, incidence, per-cell limits and per-star table: `python scripts/headline_v05.py data/work/lk3`
+   (→ `results/v05/headline_v05.txt`, `incidence_v05.csv`, `results/per_star_v05.csv`). It runs the
+   preamble of `headline_v04.py`.
+5. Per-star significances: `python scripts/zcounts_v05.py data/work/lk3`. Sample checks:
+   `python scripts/checks_v04.py data/work/lk3`. Profile likelihood: `python scripts/profile_likelihood.py data/work/lk3`.
+6. Figure 4 of the paper: `python scripts/fig_incidence.py`.
 
 Bootstrap limits use fixed seeds; reruns reproduce the quoted numbers to within bootstrap noise.
 
 ## Data products (`results/`)
+- `per_star_v05.csv`: one row per reddened star of the v0.5 analysis (255, with the six excluded for anomalous
+  EWs flagged in `excluded_anomalous_EW`). Columns: magnitude, temperature, reddening, EW (corrected for the
+  stellar contribution), the DR4 map EW, band centre, epochs, fitted end-to-end change and its error, share of
+  the Fisher information, D50, f_dom and the swept scales at D50 and at the dominant cell.
+- `v05/`: all numbers of the v0.5 paper. `headline_v05.txt` (population limits, coverage, incidence, per-cell
+  limits), `incidence_v05.csv` (Table 2 and Fig. 4), `zcounts_v05.txt`, `injection_v04_*.csv` (recovery and
+  null bias versus band strength), `checks_v04.txt`, `cells_v04.txt`, `profile_likelihood.txt`,
+  `carrier_distances.csv` and the sweeps at D50 and D_dom.
 - `stars.csv`: one row per star and analysis group. `grp` is `reddened`, `reddened_SB1` (RV amplitude > 40 km/s,
   excluded from the main sample), `excluded_cool`, `control`, `control_staticDIB` (constant synthetic DIB),
   or `control_trend2pct` (2% rms injected trend). `EW0_mA` is the absolute EW of the 862.1 nm band from the
@@ -69,10 +95,24 @@ Bootstrap limits use fixed seeds; reruns reproduce the quoted numbers to within 
   Times are Gaia `obs_time_rv` (BJD − 2455197.5).
 - `au/`: Gaia DR4 voxel profiles used (`ism_voxels.csv`), carrier distances (`carrier_distances.csv`: D50,
   f_dom, H) and transverse sweeps (`sweep.csv`).
-- `limits/`: all limits in the paper (per-cloud, incidence, robustness, injection recovery, epoch-scatter
-  diagnostic).
+- `limits/`: the v0.2 limits (per-cloud, incidence, robustness, injection recovery, epoch-scatter diagnostic).
+  The robustness tests in Appendix B of the paper still use these.
 
 ## Changes
+**v0.5 (14 Dec 2026, unreleased).** Two further review rounds; the main limit is now quoted
+conservatively.
+- Upper limits use a Neyman construction; in simulations they cover the true value in 93–94% of cases.
+- The noise scale from the static null is capped at 1, so the errors are never inflated.
+- The main limit is now quoted without subtracting the measurement bias: < 1.3% (was < 0.92% with the bias
+  subtracted). The raw 0.95% (2.3σ) excess is reported; it matches the bias of a constant band.
+- The bias of a constant band was found to be additive (14–16 mÅ² for bands of 100–450 mÅ), not fractional.
+- Six stars with implausibly strong bands for their reddening are excluded (249 stars remain).
+- Recovery is measured by injecting trends into each reddened star's own band.
+- Incidence limits are given with and without subtracting the bias.
+- Per-cell limits are computed for the cell holding the largest share of the band and for independent cells.
+- New title. The introduction's literature summaries were checked against the papers. The figure of limits
+  versus swept scale was dropped.
+
 **v0.2.1 (12 Dec 2026, unreleased).** Added the citation to Seabroke et al. 2026 (DR4 RVS deblending) and the
 author ORCID (paper, `CITATION.cff`). Added an AI-use statement to the Acknowledgements; the
 paper is formatted for submission to MNRAS.

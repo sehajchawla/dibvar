@@ -1,7 +1,7 @@
 """Bias of f_dom and H from isotonic regression of noisy voxel profiles (referee check, v0.2).
 For each star: (a) truth = its own isotonic fit; (b) truth = a smooth profile (EW rising linearly with distance up to
 the star, i.e. carriers uniformly spread). Re-noise the voxels with their quoted errors, refit, and compare.
-Usage: python3 scripts/fdom_bias.py data/work/run"""
+Usage: python3 scripts/fdom_bias.py data/work/lk3"""
 import sys, numpy as np, pandas as pd
 src = open('scripts/cloud_distance.py').read()
 exec(src.split("v = pd.read_csv")[0])              # pava()

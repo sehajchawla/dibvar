@@ -1,0 +1,48 @@
+anomalous-EW stars excluded: 6 -> [2166348110749083520, 3112084447435446912, 4156126125925736704, 5329944020807311616, 5350406619413548032, 6056404410020246400]
+final sample N=249; information-weighted recovery at 2%: 1.016 (capped at 1 for the limits)
+no subtraction, k_cons , final   : f_hat=0.95%  V_hat=2.72e-04 (2.3 sigma raw)  Neyman 95% UL 1.25%
+no subtraction, k_cons , all 255 : f_hat=0.98%  V_hat=2.87e-04 (2.7 sigma raw)  Neyman 95% UL 1.32%
+no subtraction, k=1    , final   : f_hat=0.93%  V_hat=2.57e-04 (2.1 sigma raw)  Neyman 95% UL 1.21%
+no subtraction, k=1    , all 255 : f_hat=0.96%  V_hat=2.74e-04 (2.7 sigma raw)  Neyman 95% UL 1.27%
+no subtraction, k_null , final   : f_hat=0.76%  V_hat=1.73e-04 (1.7 sigma raw)  Neyman 95% UL 1.13%
+no subtraction, k_null , all 255 : f_hat=0.82%  V_hat=2.02e-04 (2.2 sigma raw)  Neyman 95% UL 1.18%
+null-subtracted (additive): f_hat=-0.52%  Neyman UL 0.56% (bias-resampled 84th pct 0.64%)
+null-subtracted (fractional (310 null)): f_hat=0.14%  Neyman UL 0.83% (bias-resampled 84th pct 0.87%)
+N_eff=16.0; top-10 share 0.57
+step limit (efficiency sqrt3/2): 1.44%
+Neyman coverage at f=0.5%: 0.94 (150 sims)
+Neyman coverage at f=1.0%: 0.93 (150 sims)
+incidence whole sightline bias=none     >=  10%: p < 0.205 (MAP 0.107)
+incidence whole sightline bias=none     >=  20%: p < 0.049 (MAP 0.000)
+incidence whole sightline bias=none     >=  35%: p < 0.021 (MAP 0.000)
+incidence whole sightline bias=none     >=  50%: p < 0.017 (MAP 0.000)
+incidence whole sightline bias=none     >=  70%: p < 0.016 (MAP 0.000)
+incidence whole sightline bias=none     >= 100%: p < 0.013 (MAP 0.000)
+incidence whole sightline bias=additive >=  10%: p < 0.078 (MAP 0.000)
+incidence whole sightline bias=additive >=  20%: p < 0.030 (MAP 0.000)
+incidence whole sightline bias=additive >=  35%: p < 0.019 (MAP 0.000)
+incidence whole sightline bias=additive >=  50%: p < 0.017 (MAP 0.000)
+incidence whole sightline bias=additive >=  70%: p < 0.015 (MAP 0.000)
+incidence whole sightline bias=additive >= 100%: p < 0.013 (MAP 0.000)
+incidence dominant cell   bias=none     >=  10%: p < 0.933 (MAP 0.644)
+incidence dominant cell   bias=none     >=  20%: p < 0.370 (MAP 0.198)
+incidence dominant cell   bias=none     >=  35%: p < 0.143 (MAP 0.055)
+incidence dominant cell   bias=none     >=  50%: p < 0.078 (MAP 0.018)
+incidence dominant cell   bias=none     >=  70%: p < 0.049 (MAP 0.005)
+incidence dominant cell   bias=none     >= 100%: p < 0.031 (MAP 0.000)
+incidence dominant cell   bias=additive >=  10%: p < 0.463 (MAP 0.000)
+incidence dominant cell   bias=additive >=  20%: p < 0.139 (MAP 0.000)
+incidence dominant cell   bias=additive >=  35%: p < 0.058 (MAP 0.000)
+incidence dominant cell   bias=additive >=  50%: p < 0.038 (MAP 0.000)
+incidence dominant cell   bias=additive >=  70%: p < 0.029 (MAP 0.000)
+incidence dominant cell   bias=additive >= 100%: p < 0.023 (MAP 0.000)
+incidence coverage (b=0) at Delta=10%: p_true=0 -> 1.00, p_true=0.03 -> 1.00
+incidence coverage (b=0) at Delta=20%: p_true=0 -> 1.00, p_true=0.03 -> 0.97
+incidence coverage (b=0) at Delta=35%: p_true=0 -> 1.00, p_true=0.03 -> 0.95
+incidence coverage (b=0) at Delta=100%: p_true=0 -> 1.00, p_true=0.03 -> 0.97
+cells flags<=3 N=236 dominant cell: rms < 3.57%
+cells flags<=3 N=236 independent cells: rms < 2.65%
+cells flags<=1 N=224 dominant cell: rms < 2.99%
+cells flags<=1 N=224 independent cells: rms < 2.37%
+sweep at D50 (final): median 11.1, 10-90% 4.5-18.1 au; at D_dom: median 12.2, 10-90% 4.5-19.7 au
+median EW (final) 193; median end-to-end error 8.7%; f_dom median 0.31

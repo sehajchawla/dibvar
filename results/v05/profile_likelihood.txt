@@ -1,0 +1,1 @@
+profile likelihood: G_hat=5.20e-05, 95% UL G<2.31e-04 -> f_slow<0.88% raw, 0.98% corrected

@@ -4,7 +4,7 @@
  - epochs averaged per Gaia visit (within 1 d), against correlated noise within a transit pair
  - epochs before t=1800 removed
  - injection recovery for the 365-d REML test
-Usage: python3 scripts/robustness3.py data/work/run   -> results/limits/robustness3.csv"""
+Usage: python3 scripts/robustness3.py data/work/lk3   -> results/robustness/robustness3_lk3.csv"""
 import sys, numpy as np, pandas as pd
 src = open('scripts/robustness.py').read().split("R = coeffs('reddened')")[0]
 exec(src)
@@ -45,4 +45,4 @@ res.append(lin_test(cut(R, 1800), cut(N, 1800), 'epochs before t=1800 removed'))
 res.append(lin_test(cut(I, 1800), cut(N, 1800), 'injection 2%, t>=1800'))
 res.append(reml_test(R, N, 365, 'REML 365-d'))
 res.append(reml_test(I, N, 365, 'injection 2% linear, REML 365-d'))
-pd.DataFrame(res).to_csv('results/limits/robustness3.csv', index=False)
+pd.DataFrame(res).to_csv('results/robustness/robustness3_lk3.csv', index=False)

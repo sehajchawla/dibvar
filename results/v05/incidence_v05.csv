@@ -1,0 +1,25 @@
+model,bias,end_to_end,n,p_map,p_ul95
+whole sightline,none,0.1,249,0.107,0.20525000000000002
+whole sightline,none,0.2,249,0.0,0.049
+whole sightline,none,0.35,249,0.0,0.02075
+whole sightline,none,0.5,249,0.0,0.01725
+whole sightline,none,0.7,249,0.0,0.016
+whole sightline,none,1.0,249,0.0,0.013000000000000001
+whole sightline,additive,0.1,249,0.0,0.078
+whole sightline,additive,0.2,249,0.0,0.029750000000000002
+whole sightline,additive,0.35,249,0.0,0.01875
+whole sightline,additive,0.5,249,0.0,0.017
+whole sightline,additive,0.7,249,0.0,0.0155
+whole sightline,additive,1.0,249,0.0,0.012750000000000001
+dominant cell,none,0.1,236,0.64375,0.93275
+dominant cell,none,0.2,236,0.1975,0.37
+dominant cell,none,0.35,236,0.05475,0.14300000000000002
+dominant cell,none,0.5,236,0.0175,0.078
+dominant cell,none,0.7,236,0.00525,0.049
+dominant cell,none,1.0,236,0.0,0.03075
+dominant cell,additive,0.1,236,0.0,0.463
+dominant cell,additive,0.2,236,0.0,0.13925
+dominant cell,additive,0.35,236,0.0,0.05775
+dominant cell,additive,0.5,236,0.0,0.03775
+dominant cell,additive,0.7,236,0.0,0.02875
+dominant cell,additive,1.0,236,0.0,0.02275

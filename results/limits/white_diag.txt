@@ -4,3 +4,6 @@ V_excess(mÅ^2) = A + B (EW/250mÅ)^2:  A = 87.3 ± 19.8,  B = -17.3 ± 13.2
   low EW: EW median 135 mÅ, G_RVS median 7.0, excess +89.1 mÅ^2 -> 7.0% of EW
   mid EW: EW median 213 mÅ, G_RVS median 7.1, excess +55.6 mÅ^2 -> 3.5% of EW
   high EW: EW median 335 mÅ, G_RVS median 7.7, excess +71.1 mÅ^2 -> 2.5% of EW
+V_excess = A + B x + C x^2 (x = EW/250 mA): A = 85.6 ± 48.4, B = 4.4 ± 110.4, C = -19.5 ± 55.1 mA^2
+total excess 75.6 mA^2 = 4.1% of median EW; red N=255, null N=193
+total excess significance: 75.6 +- 16.3 mA^2 (4.7 sigma); per cent of 193 mA: 4.5%

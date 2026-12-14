@@ -49,3 +49,20 @@ for lab, m in zip(['low EW', 'mid EW', 'high EW'], np.array_split(np.argsort(R.E
     T = R.iloc[m]; ex = np.average(T.v, weights=1 / T.ev**2) - nullfloor
     print(f"  {lab}: EW median {T.EW.median():.0f} mÅ, G_RVS median {T.G.median():.1f}, excess {ex:+.1f} mÅ^2 "
           f"-> {100*np.sqrt(max(ex,0))/T.EW.median():.1f}% of EW")
+# v0.4: three-term fit, V = A + B (EW/250) + C (EW/250)^2 (independent clouds give variance ~ EW, coherent ~ EW^2)
+def fitABC(T):
+    w = 1 / T.ev.values**2; x = T.EW.values / 250; X = np.c_[np.ones(len(T)), x, x**2]
+    return np.linalg.lstsq(X * np.sqrt(w)[:, None], T.v.values * np.sqrt(w), rcond=None)[0]
+bb = []
+for _ in range(1000):
+    Rb = R.iloc[rng.integers(0, len(R), len(R))]; Nb = N.iloc[rng.integers(0, len(N), len(N))]
+    bb.append(fitABC(Rb.assign(v=Rb.v - np.average(Nb.v, weights=1 / Nb.ev**2))))
+bb = np.array(bb); c3 = fitABC(R.assign(v=R.v - nullfloor))
+print(f"V_excess = A + B x + C x^2 (x = EW/250 mA): A = {c3[0]:.1f} ± {bb[:,0].std():.1f}, B = {c3[1]:.1f} ± {bb[:,1].std():.1f}, C = {c3[2]:.1f} ± {bb[:,2].std():.1f} mA^2")
+tot = np.average(R.v, weights=1 / R.ev**2) - nullfloor
+print(f"total excess {tot:.1f} mA^2 = {100*np.sqrt(tot)/R.EW.median():.1f}% of median EW; red N={len(R)}, null N={len(N)}")
+tb = []
+for _ in range(1000):
+    Rb = R.iloc[rng.integers(0, len(R), len(R))]; Nb = N.iloc[rng.integers(0, len(N), len(N))]
+    tb.append(np.average(Rb.v, weights=1 / Rb.ev**2) - np.average(Nb.v, weights=1 / Nb.ev**2))
+print(f"total excess significance: {tot:.1f} +- {np.std(tb):.1f} mA^2 ({tot/np.std(tb):.1f} sigma); per cent of 193 mA: {100*np.sqrt(tot)/193:.1f}%")

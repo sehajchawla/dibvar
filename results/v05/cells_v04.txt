@@ -1,0 +1,8 @@
+flags<=3 N=241 dominant cell     null subtraction=none    : rms < 2.97%
+flags<=3 N=241 dominant cell     null subtraction=additive: rms < 0.96%
+flags<=3 N=241 independent cells null subtraction=none    : rms < 2.30%
+flags<=3 N=241 independent cells null subtraction=additive: rms < 0.71%
+flags<=1 N=229 dominant cell     null subtraction=none    : rms < 2.59%
+flags<=1 N=229 dominant cell     null subtraction=additive: rms < 1.01%
+flags<=1 N=229 independent cells null subtraction=none    : rms < 2.07%
+flags<=1 N=229 independent cells null subtraction=additive: rms < 0.76%

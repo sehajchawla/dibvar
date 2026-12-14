@@ -1,0 +1,8 @@
+final reddened N=255: median EW=213.4 mA, G_RVS=7.32, Teff=19997, E(BP-RP)=1.42, epochs=37
+EW vs DR4 map: N=237, median ratio=0.89 (16-84%: 0.61-1.28), Spearman=0.69; median |log ratio| -> 32%
+reddened     a/sqrt(c+b)  N=255  |z|>2.5: 4  |z|>3: 1  |z|>3.5: 0  max 3.28
+reddened     a/sqrt(c)    N=255  |z|>2.5: 6  |z|>3: 2  |z|>3.5: 0  max 3.31
+static null  a/sqrt(c+b)  N=370  |z|>2.5: 6  |z|>3: 2  |z|>3.5: 0  max 3.16
+static null  a/sqrt(c)    N=370  |z|>2.5: 10  |z|>3: 4  |z|>3.5: 3  max 4.18
+null bias b=1.30e-04
+cloud profiles: N=241; Ddom quartiles [pc] [125.0, 225.0, 1300.0, 2025.0, 2875.0]; D50 quartiles [807.0, 1130.0, 1542.0]; f_dom median 0.31

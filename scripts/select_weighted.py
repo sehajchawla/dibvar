@@ -1,6 +1,6 @@
 """Go/no-go sample v2: reddened stars ranked by their expected information on f^2 (inverse variance), plus
 unreddened controls matched in Teff bin, G_RVS and vbroad to the selected reddened stars.
-Noise law and EW/E(BP-RP) come from the first 16 go/no-go chunks + pilot."""
+Noise law and EW/E(BP-RP) come from the first 16 go/no-go chunks + pilot (see notes/LOG.md)."""
 import numpy as np, pandas as pd
 NOISE = (0.485, 0.136)      # log10 s[mA] = a + b * G_RVS (per-epoch DIB-window scatter, method E)
 KEW = 144.0                 # mA per mag of E(BP-RP)
