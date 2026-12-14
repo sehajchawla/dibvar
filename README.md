@@ -148,8 +148,8 @@ BibTeX:
   url       = {https://doi.org/10.5281/zenodo.25110671}
 }
 ```
-This DOI covers all versions and always resolves to the latest release; each release also has its own version DOI
-on the Zenodo record. GitHub's "Cite this repository" button gives the same reference from `CITATION.cff`.
+This DOI covers all versions and always resolves to the latest release. Each release also has its own version DOI
+on the Zenodo record; v0.5.0 is [10.5281/zenodo.25212283](https://doi.org/10.5281/zenodo.25212283). GitHub's "Cite this repository" button gives the same reference from `CITATION.cff`.
 
 ## Licences
 Code: MIT (`LICENSE`). Data products in `results/` are derived from Gaia DR4 data (© ESA/Gaia/DPAC, CC BY-SA 3.0 IGO)

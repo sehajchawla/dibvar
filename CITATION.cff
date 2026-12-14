@@ -9,6 +9,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25110671
     description: Zenodo concept DOI (all versions; resolves to the latest release)
+  - type: doi
+    value: 10.5281/zenodo.25212283
+    description: Zenodo version DOI for v0.5.0
 repository-code: "https://github.com/sehajchawla/dibvar"
 authors:
   - family-names: Chawla
